@@ -3,6 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Fuerza a que todo el contenido cargue sobre HTTPS seguro -->
+    <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
     <title>Invitación Cumpleaños Leandro - One Piece</title>
     <style>
         :root {
@@ -25,7 +27,7 @@
         body {
             font-family: 'Segoe UI', Arial, sans-serif;
             background: linear-gradient(135deg, rgba(0, 120, 215, 0.82), rgba(0, 162, 255, 0.88)),
-                        url('luffy one.jpg') no-repeat center center fixed;
+                        url('luffy-one.jpg') no-repeat center center fixed;
             background-size: cover;
             display: flex;
             justify-content: center;
@@ -40,37 +42,60 @@
             border-radius: 28px;
             width: 100%;
             max-width: 380px;
-            padding: 18px 20px 20px 20px; /* Reducido para compactar todo */
+            padding: 18px 20px 15px 20px;
             text-align: center;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
             border: 4px solid var(--text-dark);
             position: relative;
+            overflow: hidden;
         }
 
-        /* LOGO: mix-blend-mode elimina el cuadro blanco automáticamente */
+        .confetti-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            background-image: 
+                radial-gradient(#fbc02d 20%, transparent 20%),
+                radial-gradient(#d32f2f 20%, transparent 20%),
+                radial-gradient(#0099ff 20%, transparent 20%),
+                radial-gradient(#25d366 20%, transparent 20%);
+            background-size: 15px 15px;
+            background-position: 0 0, 8px 8px, 4px 12px, 12px 4px;
+            opacity: 0.12;
+        }
+
+        .card-content {
+            position: relative;
+            z-index: 2;
+        }
+
         .logo-img {
-            max-width: 280px;
-            width: 85%;
+            max-width: 270px;
+            width: 82%;
             height: auto;
             display: block;
-            margin: 0 auto 5px auto;
-            mix-blend-mode: multiply; /* <--- QUITA EL CUADRO BLANCO DE LA IMAGEN */
+            margin: 0 auto 4px auto;
+            mix-blend-mode: multiply;
         }
 
         .title-container {
-            margin: 0 0 10px 0;
+            margin: 0 0 8px 0;
         }
 
         .subtitle {
             color: var(--red-luffy);
             font-weight: 900;
-            font-size: 1.1rem;
+            font-size: 1.05rem;
             letter-spacing: 0.5px;
         }
 
         .main-title {
             color: var(--red-luffy);
-            font-size: 2.2rem;
+            font-size: 2.1rem;
             font-weight: 900;
             text-transform: uppercase;
             line-height: 1.05;
@@ -81,7 +106,7 @@
         .tag-esperamos {
             background-color: var(--text-dark);
             color: #fff;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 800;
             padding: 4px 14px;
             border-radius: 20px;
@@ -92,24 +117,29 @@
         }
 
         .invite-text {
-            font-size: 0.82rem;
-            color: #444;
-            font-weight: 800;
+            font-size: 0.85rem;
+            color: #333;
+            font-weight: 700;
+            line-height: 1.35;
             margin-bottom: 12px;
-            letter-spacing: 0.5px;
+            padding: 0 5px;
         }
 
-        /* Cuadro de Detalles más compacto */
+        .invite-text .highlight {
+            color: var(--red-luffy);
+            font-weight: 800;
+        }
+
         .details-box {
             background-color: #f1f5f9;
             border: 2px dashed #94a3b8;
             border-radius: 16px;
             padding: 10px 12px;
-            margin-bottom: 15px;
+            margin-bottom: 14px;
         }
 
         .detail-row {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 800;
             color: var(--text-dark);
             margin: 4px 0;
@@ -119,11 +149,11 @@
             color: var(--red-luffy);
         }
 
-        /* Botones Interactivos compactos */
         .buttons-container {
             display: flex;
             flex-direction: column;
             gap: 10px;
+            margin-bottom: 14px;
         }
 
         .btn {
@@ -146,66 +176,75 @@
             transform: scale(0.97);
         }
 
-        .btn-maps {
-            background-color: var(--btn-maps);
+        .btn-maps { background-color: var(--btn-maps); }
+        .btn-wa { background-color: var(--btn-wa); }
+        .btn-calendar { background-color: var(--btn-cal); }
+
+        .btn-icon { font-size: 1.05rem; }
+
+        .brand-footer {
+            border-top: 1px solid #e2e8f0;
+            padding-top: 8px;
+            font-size: 0.7rem;
+            color: #64748b;
+            font-weight: 600;
         }
 
-        .btn-wa {
-            background-color: var(--btn-wa);
+        .brand-footer a {
+            color: #64748b;
+            text-decoration: none;
         }
 
-        .btn-calendar {
-            background-color: var(--btn-cal);
-        }
-
-        .btn-icon {
-            font-size: 1.05rem;
+        .brand-footer a:hover {
+            text-decoration: underline;
         }
     </style>
 </head>
 <body>
 
     <div class="invitation-card">
-        
-        <!-- 1. Logo One Piece arriba -->
-        <img src="logo one piece.png" alt="One Piece Logo" class="logo-img">
+        <div class="confetti-bg"></div>
 
-        <!-- 2. Título justo abajo del logo -->
-        <div class="title-container">
-            <div class="subtitle">¡FELIZ CUMPLEAÑOS,</div>
-            <div class="main-title">LEANDRO!</div>
+        <div class="card-content">
+            <!-- Logo con nombre sin espacios -->
+            <img src="logo-one-piece.png" alt="One Piece Logo" class="logo-img">
+
+            <div class="title-container">
+                <div class="subtitle">🎉 ¡FELIZ CUMPLEAÑOS, 🎉</div>
+                <div class="main-title">LEANDRO!</div>
+            </div>
+
+            <div class="tag-esperamos">¡TE ESPERAMOS!</div>
+
+            <p class="invite-text">
+                🎊 ¡Únete a la tripulación, nakama! Habrá un gran banquete para todos los piratas. 🎈<br>
+                <span class="highlight">(No es necesario traer lunch)</span>
+            </p>
+
+            <div class="details-box">
+                <div class="detail-row">📅 JUEVES 30 DE JULIO</div>
+                <div class="detail-row">📍 LUGAR: <span>Academia de arte Tenki</span></div>
+                <div class="detail-row">⏰ HORA: <span>08:00 A.M.</span></div>
+            </div>
+
+            <div class="buttons-container">
+                <a href="https://maps.google.com/?q=Tenki+Villahermosa" target="_blank" class="btn btn-maps">
+                    <span class="btn-icon">📍</span> VER UBICACIÓN EN MAPS
+                </a>
+
+                <a href="https://wa.me/529935040401?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20al%20cumplea%C3%B1os%20de%20Leandro%20%F0%9F%8E%89" target="_blank" class="btn btn-wa">
+                    <span class="btn-icon">💬</span> CONFIRMAR ASISTENCIA
+                </a>
+
+                <a href="https://www.google.com/calendar/render?action=TEMPLATE&text=Cumpleaños+de+Leandro+☠️&dates=20260730T140000Z/20260730T180000Z&details=¡Celebra+con+Leandro+en+Tenki!&location=Academia+de+arte+Tenki" target="_blank" class="btn btn-calendar">
+                    <span class="btn-icon">📅</span> GUARDAR FECHA
+                </a>
+            </div>
+
+            <div class="brand-footer">
+                Creado por <a href="https://wa.me/529935040401" target="_blank">Digital Core Solutions • 9935040401</a>
+            </div>
         </div>
-
-        <!-- 3. Etiqueta TE ESPERAMOS -->
-        <div class="tag-esperamos">¡TE ESPERAMOS!</div>
-
-        <!-- 4. Texto de invitación -->
-        <p class="invite-text">VEN A CELEBRAR NUESTRA GRAN FIESTA</p>
-
-        <!-- 5. Datos del Evento -->
-        <div class="details-box">
-            <div class="detail-row">📅 JUEVES 30 DE JULIO</div>
-            <div class="detail-row">📍 LUGAR: <span>Academia de arte Tenki</span></div>
-            <div class="detail-row">⏰ HORA: <span>08:00 A.M.</span></div>
-        </div>
-
-        <!-- 6. Botones Interactivos -->
-        <div class="buttons-container">
-            
-            <a href="https://maps.google.com/?q=Tenki+Villahermosa" target="_blank" class="btn btn-maps">
-                <span class="btn-icon">📍</span> VER UBICACIÓN EN MAPS
-            </a>
-
-            <a href="https://wa.me/529935040401?text=%C2%A1Hola!%20Confirmo%20mi%20asistencia%20al%20cumplea%C3%B1os%20de%20Leandro%20%F0%9F%8E%89" target="_blank" class="btn btn-wa">
-                <span class="btn-icon">💬</span> CONFIRMAR ASISTENCIA
-            </a>
-
-            <a href="https://www.google.com/calendar/render?action=TEMPLATE&text=Cumpleaños+de+Leandro+☠️&dates=20260730T140000Z/20260730T180000Z&details=¡Celebra+con+Leandro+en+Tenki!&location=Academia+de+arte+Tenki" target="_blank" class="btn btn-calendar">
-                <span class="btn-icon">📅</span> GUARDAR FECHA
-            </a>
-
-        </div>
-
     </div>
 
 </body>
